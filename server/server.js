@@ -16,6 +16,7 @@ httpsServer.listen(httpsPort, () => {
 });
 
 httpsApp.use(cors());
+httpsApp.use(express.json());
 
 httpsApp.post('/endTurn', (req, res) => { endTurn(req, res) });
 httpsApp.get('/cardInfo', (req, res) => { cardInfo(req, res) });
@@ -32,7 +33,8 @@ httpsApp.get('/lobbyState', (req, res) => { lobbyState(req, res) })
 httpsApp.post('/leaveLobby', (req, res) => { leaveLobby(req, res) })
 httpsApp.get('/getDeck', (req, res) => { getDeck(req, res) })
 httpsApp.get('/checkOnline', (req, res) => { res.end("Online") })
-httpsApp.post('/activateCalculatedShooting',(req,res)=>{activateCalculatedShooting(req,res)})
+httpsApp.post('/activateCalculatedShooting', (req, res) => { activateCalculatedShooting(req, res) })
+httpsApp.post('/useRadar', (req, res) => { useRadar(req, res) })
 
 const endTurn = require("./commands/endTurn.js")//username, joincode
 const cardInfo = require("./commands/cardInfo.js") // card id
@@ -48,4 +50,5 @@ const sendChat = require("./commands/sendChat.js")//joincode, username
 const lobbyState = require("./commands/lobbyState.js")//joincode
 const leaveLobby = require("./commands/leaveLobby.js")//username,joincode
 const getDeck = require("./commands/getDeck.js")
-const activateCalculatedShooting=require('./commands/activateCalculatedShooting.js')//joincode, username, cardid, target
+const activateCalculatedShooting = require('./commands/activateCalculatedShooting.js')//joincode, username, cardid, target
+const useRadar=require("./commands/useRadar.js")//joincode, username, body:order in array

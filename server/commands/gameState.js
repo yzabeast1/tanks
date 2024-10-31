@@ -5,7 +5,12 @@ module.exports = function gameState(req, res) {
         var games = JSON.parse(data)
         if (games[joincode] != null) {
             var game = games[joincode]
-            delete game['draw_pile']
+            if(!game["waiting_on_radar"])delete game['draw_pile']
+            else if(game["who_played_radar"]!=username)delete game['draw_pile']
+            else {
+                var playerCount=game[order].length
+                game['draw_pile'].splice(0,playerCount)
+            }
             for (var i = 0; i < game.order.length; i++) {
                 if (game.order[i] != username) {
                     var temp = []
